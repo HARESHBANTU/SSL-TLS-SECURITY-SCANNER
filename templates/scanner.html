@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>SSL/TLS Security Scanner</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+    <h2>🔐 SSL/TLS Security Scanner</h2>
+
+    <form method="POST" action="/scan">
+        <input type="text" name="domain" placeholder="Enter domain (e.g. google.com)" required>
+        <button type="submit">Scan</button>
+    </form>
+
+    {% if result %}
+    <pre>{{ result }}</pre>
+    {% endif %}
+</div>
+
+</body>
+</html>
